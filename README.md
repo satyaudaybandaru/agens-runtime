@@ -9,7 +9,7 @@ The agent gets one MCP server, `agens mcp`. It can discover environments, start 
 ## Watch the video
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/542f5465-0231-4aeb-918a-3e227fe18091" controls playsinline width="820" poster="https://img.youtube.com/vi/jEXCtOByK14/maxresdefault.jpg"></video>
+  <video src="https://github.com/user-attachments/assets/698419ab-adcb-40bb-82e9-9771318e239a" controls playsinline width="820" poster="https://img.youtube.com/vi/jEXCtOByK14/maxresdefault.jpg"></video>
 </p>
 
 The video is hosted on GitHub, not committed to the repository, so cloning the
