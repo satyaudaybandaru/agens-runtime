@@ -1,0 +1,16 @@
+name: staged-project
+slug: staged-project
+task:
+question:
+labels: []
+primary_metric:
+constraints:
+  deployment:
+  latency:
+  memory:
+compute:
+  device: auto
+gates: {}
+notes: |
+  Fill this in before the first experiment. The template copies it into the
+  writable /workspace/project folder.

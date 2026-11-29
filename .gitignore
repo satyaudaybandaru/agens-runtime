@@ -1,0 +1,37 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ui/
+build-info.json
+coverage/
+*.tsbuildinfo
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+.vscode/
+.idea/
+.claude/
+*.local
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Generated documentation mirrors and site output
+docs/node_modules/
+docs/full-install.md
+docs/reference/index.md
+docs/reference/agents.md
+docs/public/raw/
+docs/public/llms.txt
+docs/public/llms-full.txt
+docs/public/robots.txt
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/.temp/
+
+# Local release archives and scratch output
+release-archive/
+*.tmp

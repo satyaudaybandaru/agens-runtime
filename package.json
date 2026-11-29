@@ -1,0 +1,85 @@
+{
+  "name": "agens",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "agens — Runtime Environments. An MCP-native runtime for containerized agent environments.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satyaudaybandaru/agens-runtime.git"
+  },
+  "homepage": "https://github.com/satyaudaybandaru/agens-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/satyaudaybandaru/agens-runtime/issues"
+  },
+  "type": "module",
+  "main": "electron/main.mjs",
+  "productName": "agens",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "agens": "bin/agens.mjs"
+  },
+  "scripts": {
+    "prebuild": "node scripts/write-build-info.mjs",
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "prebuild:ui": "node scripts/write-build-info.mjs",
+    "build:ui": "tsc -p tsconfig.ui.json --noEmit && vite build --config vite.config.ts",
+    "build:all": "npm run build && npm run build:ui",
+    "ui:dev": "vite --config vite.config.ts",
+    "ui:dev:electron": "node scripts/dev-electron.mjs",
+    "ui": "npm run build:all && electron electron/main.mjs",
+    "ui:start": "electron electron/main.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.ui.json --noEmit",
+    "smoke": "node scripts/smoke.mjs",
+    "test": "node scripts/smoke.mjs",
+    "test:tools": "tsx scripts/file-tools-test.mts",
+    "test:install": "tsx scripts/install-cache-test.mts",
+    "test:installer": "node scripts/installer-test.mjs",
+    "test:uninstaller": "node scripts/uninstaller-test.mjs",
+    "test:windows": "node scripts/windows-installer-test.mjs",
+    "test:process": "tsx scripts/process-tools-test.mts",
+    "test:volume": "tsx scripts/volume-tools-test.mts",
+    "test:project": "tsx scripts/project-test.mts",
+    "test:project-loop": "tsx scripts/project-loop-test.mts",
+    "test:env": "tsx scripts/env-file-test.mts",
+    "test:gpu": "tsx scripts/gpu-test.mts",
+    "test:notices": "tsx scripts/notice-test.mts",
+    "test:gpu-live": "tsx scripts/gpu-live-check.mts",
+    "test:gpu-job": "tsx scripts/gpu-live-job.mts",
+    "test:gpu-capped": "tsx scripts/gpu-live-capped.mts",
+    "test:project-container": "tsx scripts/project-container-test.mts",
+    "test:project-review": "tsx scripts/project-review-session-test.mts",
+    "test:updates": "node scripts/updates-test.mjs",
+    "test:app-update": "node scripts/app-update-test.mjs",
+    "test:activity": "node scripts/activity-test.mjs",
+    "check:template": "node scripts/check-template.mjs",
+    "test:template": "node scripts/check-template-test.mjs",
+    "test:security": "node scripts/security-test.mjs",
+    "test:project-podman": "node scripts/project-podman-test.mjs",
+    "test:scripts": "tsx scripts/template-scripts-test.mts"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ssh2": "^1.17.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ssh2": "^1.15.6",
+    "@vitejs/plugin-react": "^6.2.1",
+    "electron": "^45.2.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.6"
+  }
+}

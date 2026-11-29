@@ -1,0 +1,18 @@
+Cua Driver 0.37.0
+=================
+
+This directory contains the Linux x64 Cua Driver binary and the
+libxkbcommon shared library, extracted from the pinned
+`localhost/openmausbot/cua-local-vm:driver-0.37.0-v8` image used by
+OpenMausBot.
+
+Upstream project: https://github.com/trycua/cua
+Upstream package: @trycua/cua-driver
+
+The driver is redistributed here to let agens start a desktop-control
+daemon inside an environment container without downloading or building
+a new image at runtime. Check the upstream repository for the current
+license and notices before distributing a packaged build.
+
+libxkbcommon is distributed under the MIT license; see the upstream
+xkbcommon project for details.

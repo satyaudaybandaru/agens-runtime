@@ -1,0 +1,358 @@
+# ============================================================================
+# AGENT: READ THIS FIRST
+# ----------------------------------------------------------------------------
+# This folder is the single reference template for agens. A user has pointed
+# you at it and asked you to create an environment template.
+#
+# Do NOT install this folder or edit it in place. Copy it to a new location,
+# then edit the copy.
+#
+# 1. Read AGENTS.md completely. It defines the interview, approval gates,
+#    workflow and stage design, tool/skill/MCP discovery, and validation.
+# 2. Use README.md as the field dictionary when you need a field's details.
+# 3. Ask the user 3-5 multiple-choice questions at a time. Be proactive:
+#    recommend a default, state your assumption, and ask for approval.
+# 4. Propose workflows; ask the user to add, remove, or reorder them. Then
+#    propose stages for each workflow and ask which stages are missing.
+# 5. For every stage, identify the tools, skills, and MCP servers it needs.
+#    Show the user a summary and options before writing them into the template.
+# 6. Put tools in the image or a Dockerfile, skills under skills/, host-side
+#    MCP servers under spec.mcp, and workspace helpers under spec.scripts.
+# 7. Final gate: run the checker, fix everything, and show the result:
+#      node tools/check-template.mjs . --strict
+#    Do not tell the user the template is ready until it passes.
+#
+# The comments below are field documentation, not the authoring process.
+# AGENTS.md is the authoring process.
+#
+# Required for every publishable environment:
+#   metadata.name, metadata.version, spec.image, spec.workflows
+# Required for a staged workflow:
+#   a stages: list in its main file, one stage workflow per stage, a questions
+#   file per stage, at least one deliverable per stage, and exactly one final
+#   stage.
+# Everything else is optional; the commented variants show the common choices.
+# ============================================================================
+
+apiVersion: agens.dev/v1     # informational; agens does not branch on it
+kind: Environment            # must be "Environment" when present
+
+# ----------------------------------------------------------------------------
+# metadata: identity and discovery. `name` is permanent: it keys the install,
+# the container name, and the workspace directory.
+# ----------------------------------------------------------------------------
+metadata:
+  name: reference                                   # slug: ^[a-z0-9][a-z0-9._-]{0,63}$
+  version: 1.2.0                                    # bump when the template changes
+  title: Reference Template
+  description: A complete staged-project reference with every manifest field documented, template scripts, questions, review, validators, loops, and final delivery.
+  useFor: Use when starting a staged project or looking up any environment.agens field; copy it, edit it, and install it.
+  publisher: agens
+  license: MIT
+  # icon: assets/icon.png                           # path or URL, marketplace presentation
+  tags: [reference, staged, project, workflow, scripts]
+
+# ----------------------------------------------------------------------------
+# spec: everything about how the environment runs
+# ----------------------------------------------------------------------------
+spec:
+  # The only required field. Anything the container engine can run. Pin a digest
+  # (image: python:3.12-slim@sha256:…) for reproducibility.
+  image: python:3.12-slim
+
+  # Force a variant on multi-arch images when the host differs.
+  # platform: linux/amd64
+
+  # --- desktop ----------------------------------------------------------------
+  # `desktop: false` (used here) means headless: no live view, no `cua.*` tools.
+  # With an object, the image must actually provide what these values promise.
+  # GUI rule for agents: all desktop interaction must use `cua.*` only. Do not
+  # drive X through shell tools (xdotool, wmctrl, scrot, x11grab), scrape the
+  # viewer, or use Playwright/Puppeteer for visible browser interaction.
+  # `shell.*` works in both modes for commands/files/tests; SSH is independent
+  # of the desktop and CUA.
+  desktop: false
+  # desktop:
+  #   enabled: true
+  #   display: ":1"               # X display, default ":1"
+  #   viewer: novnc               # novnc | vnc | web | none
+  #   port: 6080                  # container port; default 6080 novnc, 5900 vnc
+  #   resolution: 1280x800        # WxH or WxHxD. Recorded, never applied: when
+  #                             # agens starts Xvfb the screen is fixed at 1280x800x24,
+  #                             # so the size must come from the image's entrypoint.
+  #   password: ""                # when set, exported as LAB_DESKTOP_PASSWORD and VNC_PW
+  #   url: ""                     # custom viewer URL; {host} {port} {password} are substituted
+
+  # --- workspace: the durable directory ---------------------------------------
+  workspace:
+    path: /workspace              # absolute container path
+    mode: volume                  # bind | volume | ephemeral | container
+    # hostPath: data              # bind override, relative to the environment folder; ".." rejected
+    # volume: my-volume           # used when mode: volume; default agens-<name>-workspace
+
+  # --- resources: hard limits --------------------------------------------------
+  resources:
+    cpus: 2                       # CPU quota
+    memory: 2g                    # 512m, 2g, 4096m; swap is capped at the same value
+    pids: 256                     # process ceiling
+    shm: 256m                     # shared memory; browsers need more
+
+  # --- runtime: agens's in-container helpers -----------------------------------
+  runtime:
+    cua: false                    # true adds the desktop driver and `cua.*` tools
+    # mount: /opt/agens           # where the driver bundle is mounted (read-only)
+    # driver: /opt/agens/cua-driver
+    # socket: /tmp/agens-cua.sock
+
+  # --- env: variables injected into the container ------------------------------
+  # Optional structured .env file, relative to this template. Variables may be
+  # disclosed to the agent with a description, or kept non-disclosure.
+  envFile: .env
+  env:
+    REFERENCE_MODE: staged
+    # ${NAME} reads one host variable at install time and resolves to "" when unset.
+    # It is for defaults, never for secrets.
+    PUBLISH_TARGET: "${ACME_PUBLISH_TARGET}"
+
+  # --- references: always-on research and troubleshooting links ----------------
+  # Injected with the main workflow and kept in context for the whole run.
+  # Description is optional; name is required.
+  references:
+    - name: General web search
+      description: Start broad with the exact error text and version, then narrow to official docs.
+    - name: Papers with Code
+      url: https://paperswithcode.com/
+      description: SOTA tables, benchmarks, and linked code for model and method research.
+
+  # --- scripts: read + execute helpers mounted into the session workspace --------
+  # They are refreshed from the template on every start and stay available in
+  # every stage. The agent sees each name, container path, and description in its
+  # always-on project context. A location may be a file or a directory. The
+  # originals are readable and executable but not writable; edit the template and restart to
+  # change them.
+  scripts:
+    - name: prepare-data
+      location: scripts/prepare.py
+      description: Create the project data directory and print the paths to use.
+    - name: tools
+      location: scripts/tools
+      description: Helper scripts for checking evidence before stage completion.
+  # Alternate location keys accepted by the parser:
+  # - name: legacy-script
+  #   path: scripts/prepare.py            # path and file are aliases for location
+  #   description: A script declared with the legacy key.
+
+  # --- permissions: what the environment may do --------------------------------
+  permissions:
+    network: full                 # full | none | proxy
+    filesystem: workspace         # workspace | full
+    clipboard: false              # desktop clipboard expectation
+    devices: []                   # advisory list shown to agents and the UI
+
+  # --- mcp: host-side MCP servers linked to this environment -------------------
+  # Servers run on the host, never inside the container. Installing a template
+  # registers each one once and links it to this environment only; agents see them
+  # as mcp.<name>.<tool>. Transport is inferred: command → stdio, url → HTTP.
+  #
+  # Credential values stay EMPTY in a published template. The person fills them in
+  # once in agens (Settings → MCP servers, or the CLI), and a reinstall never
+  # overwrites what they typed.
+  mcp: []
+  # mcp:
+  #   # stdio with an environment-variable credential
+  #   - name: acme-cli
+  #     title: Acme CLI
+  #     description: Read and write Acme projects.
+  #     command: npx
+  #     args: ["-y", "@acme/mcp-cli"]
+  #     env:
+  #       ACME_TOKEN: ""
+  #     auth:
+  #       type: env
+  #       keys: [ACME_TOKEN]
+  #
+  #   # stdio server shipped inside your own package: `cwd` is relative to the
+  #   # installed environment folder, so assets/ must be part of the package
+  #   - name: my-tools
+  #     command: node
+  #     args: ["assets/mcp/my-server.mjs"]
+  #     cwd: .
+  #     auth: { type: none }
+  #
+  #   # Streamable HTTP with a header credential
+  #   - name: acme-api
+  #     url: https://mcp.acme.example/tools
+  #     headers:
+  #       Authorization: ""
+  #     auth:
+  #       type: headers
+  #       keys: [Authorization]
+  #
+  #   # OAuth 2.1; discovery fills the URLs when they are omitted
+  #   - name: acme-sso
+  #     url: https://mcp.acme.example/sso
+  #     auth:
+  #       type: oauth
+  #       scopes: [read, write]
+  #       # authorizationUrl: https://acme.example/oauth/authorize
+  #       # tokenUrl: https://acme.example/oauth/token
+  #       # registrationUrl: https://acme.example/oauth/register
+  #       # clientId: ""
+  #
+  #   # link something the person already configured, without redefining it
+  #   - use: github
+  #
+  #   # the same servers in map form, keyed by name
+  #   # acme-cli:
+  #   #   command: npx
+  #   #   args: ["-y", "@acme/mcp-cli"]
+  #   #   auth: { type: env, keys: [ACME_TOKEN] }
+
+  # --- cloud-gpu: optional remote GPU execution --------------------------------
+  # Absent: no gpu.* tools. Present but enabled: false keeps the config inert.
+  # The provider gateway is stateless; agens owns instances, jobs, and budgets.
+  # Every instance gets a uv venv at <remoteRoot>/.agens/venv; packages, setup,
+  # and jobs run there. Before termination agens archives the venv inventory,
+  # job snapshots, and workspace under $AGENS_HOME/gpu/archive/<env>/<instance>/.
+  # Offer ranking weights download 50%, reliability 25%, price 25%.
+  # cloud-gpu:
+  #   enabled: true
+  #   monolithic: true             # true also installs the remote package set locally
+  #   image: vastai/pytorch:2.5.1-cuda-12.4.1-py312-22.04   # or inherit
+  #   budget:
+  #     max_hourly_price: 1.50     # null = no limit
+  #     max_runtime_minutes: 360   # null = no limit
+  #     max_cost_usd: 10.00        # null = no limit
+  #     idle_timeout_minutes: 10   # no job and no gpu.* activity
+  #     keep_alive: false
+  #   provider:
+  #     name: vastai               # vastai | fake
+  #     runtype: ssh_direct        # ssh_direct | ssh | jupyter_direct
+  #     disk_gb: 64                # provider default is 8 GB
+  #     cancel_unavail: true
+  #     default_image: vastai/pytorch:2.5.1-cuda-12.4.1-py312-22.04
+  #     label_prefix: agens
+  #     # endpoint: https://console.vast.ai/api/v0
+  #   resources:
+  #     gpu_name: [RTX 4090, RTX 3090]
+  #     num_gpus: 1
+  #     min_vram_gb: 24
+  #     min_cuda: "12.1"
+  #     min_reliability: 0.98
+  #     verified: true
+  #     min_inet_down_mbps: 200
+  #     min_disk_gb: 64
+  #   packages:
+  #     python_version: "3.12"
+  #     manager: uv                # uv | pip
+  #     system_site_packages: false # let the session venv read the image's packages
+  #     system: [git, curl, rsync, tmux, htop]   # remote only
+  #     python:
+  #       shared: [numpy==2.1.3]
+  #       local:
+  #         index: https://download.pytorch.org/whl/cpu
+  #         packages: [torch==2.5.1, torchvision==0.20.1]
+  #       remote:
+  #         index: https://download.pytorch.org/whl/cu124
+  #         packages: [torch==2.5.1, torchvision==0.20.1, ultralytics==8.3.40]
+  #   setup:
+  #     - name: verify-cuda
+  #       run: python -c "import torch; print(torch.cuda.is_available())"
+  #       workdir: .
+  #       timeout_minutes: 20
+  #   env:
+  #     HF_HOME: /workspace/.cache/huggingface
+  #     HF_TOKEN:
+  #       from_env: HF_TOKEN       # resolved on the agens host
+  #       secret: true             # injected at job start; never written
+  #       description: Hugging Face read token
+
+  # --- health: what agens waits for before reporting ready ---------------------
+  health:
+    command: "python3 --version && test -d /workspace"   # a string runs through sh -lc
+    timeoutMs: 90000
+    # command: ["sh", "-lc", "test -d /workspace"]        # a list is exec'd directly
+
+  # --- container: low-level run options ----------------------------------------
+  # agens creates every environment with --cap-drop ALL and no-new-privileges, so
+  # nothing here can ask for setuid helpers, ptrace, a Docker socket, or a GPU the
+  # image does not have. Do not instruct the agent to apt-get, systemctl, or
+  # docker-in-docker; that user is neither root nor privileged.
+  container:
+    user: "1000:1000"             # match the host UID for bind workspaces; omit it to let the image decide
+    workdir: /workspace           # defaults to workspace.path
+    command: ["sleep", "infinity"]   # REQUIRED unless the image's own command
+    #   stays in the foreground. Without it the container exits at once and the
+    #   start fails with "Health check failed: exit 137" (checker prints a note).
+    # entrypoint: ["/usr/local/bin/my-entrypoint"]
+    # privileged: false           # the checker warns when you set this true
+    # extraArgs: ["--security-opt", "label=disable"]   # raw engine flags. Not a
+    #   way to regain privileges: adding CAP_SYS_ADMIN does not re-enable the
+    #   Chromium sandbox, it only moves the failure to the zygote.
+
+  # --- skills: briefing files the agent reads before working --------------------
+  # Bundled files are copied with the template; downloaded and packaged skills are
+  # fetched and re-verified before every start.
+  skills:
+    # 1. shorthand: a bare path, title comes from the file's frontmatter
+    - skills/reference-guide/SKILL.md
+
+    # 2. the same, with presentation metadata
+    # - path: skills/reference-guide/SKILL.md
+    #   title: Reference guide
+    #   description: Conventions for working inside this environment.
+
+    # 3. a downloaded file, pinned with sha256 (re-verified on every start)
+    # - name: writing-guide
+    #   source: https://raw.githubusercontent.com/acme/skills/main/writing/SKILL.md
+    #   path: skills/writing-guide/SKILL.md
+    #   sha256: ""                 # 64 hex characters
+    #   optional: true             # a failure is reported, the start continues
+
+    # 4. a skill package installed with the skills CLI on the host
+    # - name: web-design
+    #   source: acme/agent-skills        # owner/repo, npm:<pkg>, or github:<repo>
+    #   skill: web-design-guidelines     # one skill from a multi-skill source
+    #   path: skills/web-design/SKILL.md
+    #   installer: npx                   # auto | file | npx
+
+  # --- workflows: longer procedures --------------------------------------------
+  # On attach an agent gets each workflow's MAIN file plus the titles of its other
+  # files, and reads the rest on demand. That keeps the briefing small.
+  workflows:
+    # This is the staged workflow used by the project lifecycle. The main file
+    # declares stages, deliverables, questions, validators, budget, restricted
+    # resources, and loops; see workflows/project-lifecycle/MAIN.md.
+    - name: project-lifecycle
+      title: Staged project lifecycle
+      description: Plan, build, review, and deliver a small project with agens-verified stages.
+      source: ./workflows/project-lifecycle
+      main: MAIN.md
+
+    # Other accepted workflow shapes:
+    # - name: quick-note
+    #   source: ./workflows/quick-note.md       # a single-file workflow; it lands
+    #                                           # at workflows/<name>/<file>
+    # - name: shared-flow
+    #   source: https://github.com/acme/workflows/tree/v2/review
+    #   main: START.md
+    #   optional: true                          # skip instead of failing the install
+    # - name: policy-notes
+    #   source: https://raw.githubusercontent.com/acme/policies/main/SECURITY.md
+    #   path: workflows/policy-notes/SECURITY.md
+
+# ----------------------------------------------------------------------------
+# Alternate spellings the parser accepts. New templates should use the
+# canonical forms above; these are listed so a reader can recognise an older
+# template. A flat document with name/version/image/desktop at the root is also
+# accepted, but do not mix flat and nested forms in one file.
+# ----------------------------------------------------------------------------
+# spec.persistent: { path: /workspace, mode: bind }     # alias for spec.workspace
+# spec.environmentVariables: { LAB_USER: lab }          # alias for spec.env
+# spec.cloudGpu: { enabled: false }                     # alias for spec.cloud-gpu
+# spec.healthcheck: { command: "test -d /workspace" }   # alias for spec.health
+# spec.mcps: []                                         # alias for spec.mcp
+# name: reference                                       # flat form starts here
+# version: 1.2.0
+# image: python:3.12-slim
+# desktop: false

@@ -1,0 +1,20 @@
+{
+  "name": "agens-docs",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "description": "Documentation site for agens — Runtime Environments.",
+  "scripts": {
+    "sync:external": "node scripts/sync-external.mjs",
+    "predev": "node scripts/sync-external.mjs && node scripts/prepare-raw.mjs",
+    "dev": "vitepress dev",
+    "prebuild": "node scripts/sync-external.mjs && node scripts/prepare-raw.mjs",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "vitepress": "^1.6.4"
+  }
+}

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="agens — Runtime Environments">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0098f8" stop-opacity="0.85"/>
+      <stop offset="0.32" stop-color="#68c8f8" stop-opacity="0.35"/>
+      <stop offset="0.72" stop-color="#68c8f8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="430" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f7f7f7"/>
+      <stop offset="0.45" stop-color="#cccccc"/>
+      <stop offset="1" stop-color="#8a8a8a"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="445" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f1f1f1"/>
+      <stop offset="0.42" stop-color="#cfcfcf"/>
+      <stop offset="0.72" stop-color="#8a8a8a"/>
+      <stop offset="1" stop-color="#3a3a3a"/>
+    </linearGradient>
+    <linearGradient id="iconStroke" x1="64" y1="64" x2="216" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8ad8ff"/>
+      <stop offset="0.55" stop-color="#0098f8"/>
+      <stop offset="1" stop-color="#0057b8"/>
+    </linearGradient>
+    <linearGradient id="cubeStroke" x1="106" y1="100" x2="174" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9fe0ff"/>
+      <stop offset="0.5" stop-color="#2aa9ff"/>
+      <stop offset="1" stop-color="#0066d6"/>
+    </linearGradient>
+    <linearGradient id="cubeTop" x1="106" y1="100" x2="174" y2="136" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#68c8f8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0098f8" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="106" y1="118" x2="140" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0098f8" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#0050a8" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="174" y1="118" x2="140" y2="174" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0060c0" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#003a70" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="boxGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="1197" height="277" rx="22" fill="#070707" stroke="#232323"/>
+  <rect x="24" y="1.5" width="520" height="1.5" fill="url(#edge)"/>
+
+  <!-- icon -->
+  <g filter="url(#boxGlow)">
+    <rect x="64" y="64" width="152" height="152" rx="34" fill="#0a0f14" stroke="url(#iconStroke)" stroke-width="2.5"/>
+  </g>
+  <g filter="url(#glow)">
+    <path d="M140 100 L174 118 L140 136 L106 118 Z" fill="url(#cubeTop)"/>
+    <path d="M106 118 L106 156 L140 174 L140 136 Z" fill="url(#cubeLeft)"/>
+    <path d="M174 118 L174 156 L140 174 L140 136 Z" fill="url(#cubeRight)"/>
+    <path d="M140 100 L174 118 L174 156 L140 174 L106 156 L106 118 Z" fill="none" stroke="url(#cubeStroke)" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M106 118 L140 136 L174 118" fill="none" stroke="url(#cubeStroke)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M140 136 L140 174" fill="none" stroke="url(#cubeStroke)" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="650" y="136" fill="url(#silver)" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="600" letter-spacing="-2.5">agens</text>
+  <text x="650" y="183" fill="url(#steel)" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="1.7">Runtime Environments</text>
+</svg>
