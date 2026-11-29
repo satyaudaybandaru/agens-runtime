@@ -9,20 +9,20 @@ The agent gets one MCP server, `agens mcp`. It can discover environments, start 
 ## Watch the video
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/2b770e94-a035-4bd8-ac77-17a277cbd7b2" controls playsinline width="820" poster="https://img.youtube.com/vi/jEXCtOByK14/maxresdefault.jpg"></video>
+  <video src="https://github.com/user-attachments/assets/542f5465-0231-4aeb-918a-3e227fe18091" controls playsinline width="820" poster="https://img.youtube.com/vi/jEXCtOByK14/maxresdefault.jpg"></video>
 </p>
 
 The video is hosted on GitHub, not committed to the repository, so cloning the
 repo does not download it. If the inline player is unavailable,
-[watch it on YouTube](https://www.youtube.com/watch?v=jEXCtOByK14).
+<a href="https://www.youtube.com/watch?v=jEXCtOByK14" target="_blank" rel="noopener noreferrer">watch it on YouTube</a>.
 
 ### Install with an AI agent
 
 *The copy-paste installation prompt for AI agents is coming soon.*
 
-**Docs:** [satyaudaybandaru.github.io/agens-runtime](https://satyaudaybandaru.github.io/agens-runtime/)
+**Docs:** <a href="https://satyaudaybandaru.github.io/agens-runtime/" target="_blank" rel="noopener noreferrer">satyaudaybandaru.github.io/agens-runtime</a>
 
-**Try out CV Lab:** [satyaudaybandaru/agens-cv-lab](https://github.com/satyaudaybandaru/agens-cv-lab.git)
+**Try out CV Lab:** <a href="https://github.com/satyaudaybandaru/agens-cv-lab.git" target="_blank" rel="noopener noreferrer">satyaudaybandaru/agens-cv-lab</a>
 
 **Marketplace:** *out soon*
 
@@ -48,15 +48,15 @@ cd agens
 bash scripts/install/install.sh --all
 ```
 
-The installer puts `agens` on PATH, registers `agens mcp` with every supported coding agent it finds, installs the low-resource background engine, and installs the desktop app. Add `--cli` / `-Cli` to skip the desktop app. For the complete platform guide and troubleshooting, see [INSTALL.md](INSTALL.md).
+The installer puts `agens` on PATH, registers `agens mcp` with every supported coding agent it finds, installs the low-resource background engine, and installs the desktop app. Add `--cli` / `-Cli` to skip the desktop app. For the complete platform guide and troubleshooting, see <a href="INSTALL.md" target="_blank" rel="noopener noreferrer">INSTALL.md</a>.
 
-> **Note:** This is an alpha release and is expected to have bugs or issues. Kindly raise an [issue](https://github.com/satyaudaybandaru/agens-runtime/issues) or contact me.
+> **Note:** This is an alpha release and is expected to have bugs or issues. Kindly raise an <a href="https://github.com/satyaudaybandaru/agens-runtime/issues" target="_blank" rel="noopener noreferrer">issue</a> or contact me.
 
 ## Cloud GPU
 
 agens can run GPU work on a remote provider while your local environment stays the control plane. The agent uses the same `gpu.*` tools, and API keys plus SSH credentials stay out of the environment.
 
-**Currently supported: [Vast.ai](https://vast.ai/)**
+**Currently supported: <a href="https://vast.ai/" target="_blank" rel="noopener noreferrer">Vast.ai</a>**
 
 - Connector: `src/gpu/providers/vast.ts`
 - Credential file: `~/.agens/gpu/providers/vast.json` (`$AGENS_HOME/gpu/providers/vast.json` when `AGENS_HOME` is set)
@@ -69,7 +69,7 @@ agens gpu key set --from-env VAST_API_KEY
 agens gpu key status
 ```
 
-Enable it per template with a `spec.cloud-gpu` block; the GPU is provisioned only when a job needs one. Full guide: [Remote GPU with Vast.ai](docs/user/cloud-and-gpu.md).
+Enable it per template with a `spec.cloud-gpu` block; the GPU is provisioned only when a job needs one. Full guide: <a href="docs/user/cloud-and-gpu.md" target="_blank" rel="noopener noreferrer">Remote GPU with Vast.ai</a>.
 
 More GPU providers are coming soon, and **VPS support will also be added soon**.
 
@@ -79,20 +79,20 @@ For the alpha release, updates arrive as direct commit changes — pull the late
 
 ## License
 
-**agens is released under the MIT License.** See [LICENSE](LICENSE).
+**agens is released under the MIT License.** See <a href="LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>.
 
 Third-party components retain their own licenses. OpenMausBot is Apache-2.0;
-see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+see <a href="THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener noreferrer">THIRD_PARTY_LICENSES.md</a>.
 
 ## Acknowledgments
 
 Thanks to <a href="https://github.com/Anupam890" target="_blank" rel="noopener noreferrer">Anupam Mandal</a> for helping me out with TypeScript, frontend frameworks, and UI design, his support there significantly helped me build this product and stay focused on the core architecture and underlying mechanisms.
 
-Parts of the execution logic are adapted from [OpenMausBot](https://github.com/milind-soni/OpenMausBot), used under the Apache License, Version 2.0. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the full notice. Thanks to the OpenMausBot authors for their open-source work.
+Parts of the execution logic are adapted from <a href="https://github.com/milind-soni/OpenMausBot" target="_blank" rel="noopener noreferrer">OpenMausBot</a>, used under the Apache License, Version 2.0. See <a href="THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener noreferrer">THIRD_PARTY_LICENSES.md</a> for the full notice. Thanks to the OpenMausBot authors for their open-source work.
 
 Hope you like my work. Stay connected.
 
-<a href="https://x.com/bvsatyauday"><img src="docs/assets/x-logo.svg" width="16" height="16" alt="X" valign="middle"> <b>@bvsatyauday</b></a>
+<a href="https://x.com/bvsatyauday" target="_blank" rel="noopener noreferrer"><img src="docs/assets/x-logo.svg" width="16" height="16" alt="X" valign="middle"> <b>@bvsatyauday</b></a>
 
 Keep rocking...
 
