@@ -18,7 +18,35 @@ repo does not download it. If the inline player is unavailable,
 
 ### Install with an AI agent
 
-*The copy-paste installation prompt for AI agents is coming soon.*
+**Create your own template:** ask your agent to look into
+<a href="reference-template/" target="_blank" rel="noopener noreferrer">reference-template</a>
+and describe your use case. It will draft, validate, and install the template
+with you.
+
+Paste this prompt into Claude Code, Codex, OpenCode, or another MCP-capable
+agent:
+
+```text
+Install agens on this machine and help me create my first custom environment
+template.
+
+1. Clone https://github.com/satyaudaybandaru/agens-runtime.git into a local
+   folder and open it.
+2. Detect my operating system and run the installer:
+   - Linux: bash scripts/install/install.sh --all
+   - Windows: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install\install.ps1 -All
+3. Check the prerequisites: Node.js 22.12+, Git, and Docker Engine on Linux or
+   Docker Desktop with the WSL2 backend on Windows. If anything is missing,
+   stop and ask me before installing it. After I confirm, install the missing
+   dependency, then run the agens installer again.
+4. Verify the installation with `agens doctor`.
+5. Read reference-template/ (especially AGENTS.md and README.md). Ask me what
+   I want the environment to do, then help me create, validate, and install my
+   first custom template from that reference.
+
+Do not skip a failed installer step. Ask before changing system settings or
+installing packages.
+```
 
 **Docs:** <a href="https://satyaudaybandaru.github.io/agens-runtime/" target="_blank" rel="noopener noreferrer">satyaudaybandaru.github.io/agens-runtime</a>
 
