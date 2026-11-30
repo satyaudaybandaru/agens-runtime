@@ -16,6 +16,10 @@ The video is hosted on GitHub, not committed to the repository, so cloning the
 repo does not download it. If the inline player is unavailable,
 <a href="https://www.youtube.com/watch?v=jEXCtOByK14" target="_blank" rel="noopener noreferrer">watch it on YouTube</a>.
 
+<p align="center">
+  <img src="docs/assets/Agens%20MCP%20Runtime%20Environments.png" alt="agens MCP runtime environments" width="100%">
+</p>
+
 ### Install with an AI agent
 
 **Create your own template:** ask your agent to look into
