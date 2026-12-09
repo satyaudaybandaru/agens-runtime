@@ -27,7 +27,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { homedir, platform as hostPlatform, release as osRelease } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { registerApp as registerLinuxApp } from "./platform/linux.mjs";
@@ -42,6 +42,16 @@ const HOME = homedir();
 const IS_WINDOWS = hostPlatform() === "win32";
 const IS_MAC = hostPlatform() === "darwin";
 const IS_LINUX = hostPlatform() === "linux";
+
+// The desktop updater can launch this installer from a GUI session whose PATH
+// does not include the Node version manager that owns process.execPath. Put
+// that bin directory back so npm, npx, and their `#!/usr/bin/env node` shims
+// resolve even when the shell PATH was never sourced.
+const NODE_BIN_DIR = dirname(process.execPath);
+const PATH_PARTS = (process.env.PATH ?? "").split(delimiter);
+if (NODE_BIN_DIR && !PATH_PARTS.includes(NODE_BIN_DIR)) {
+  process.env.PATH = [NODE_BIN_DIR, process.env.PATH].filter(Boolean).join(delimiter);
+}
 
 const color = process.stdout.isTTY && !process.env.NO_COLOR;
 const paint = (code, text) => (color ? `\u001b[${code}m${text}\u001b[0m` : text);

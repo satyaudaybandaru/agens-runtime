@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, delimiter, dirname, join, resolve } from "node:path";
 
 import { readJson, writeJson, type AgensPaths } from "./config.js";
 import { packageRoot } from "./platform.js";
@@ -528,10 +528,15 @@ export async function runAppUpdate(paths: AgensPaths, options: AppUpdateRunOptio
         "--no-launch",
       ];
       note(`Installing: node ${args.map((arg) => (arg.includes(" ") ? `"${arg}"` : arg)).join(" ")}`);
+      // A GUI-launched updater inherits a desktop PATH that may not include the
+      // Node version manager owning process.execPath. Pass its bin directory
+      // through so the installer can resolve npm/npx and their shebangs.
+      const nodeBinDir = dirname(process.execPath);
+      const installPath = [nodeBinDir, process.env.PATH].filter(Boolean).join(delimiter);
       const install = await runCommand(process.execPath, args, {
         timeoutMs: 45 * 60_000,
         maxOutputBytes: 8 * 1024 * 1024,
-        env: { ...process.env, AGENS_HOME: paths.home, NO_COLOR: "1" },
+        env: { ...process.env, AGENS_HOME: paths.home, NO_COLOR: "1", PATH: installPath },
         onLine: (line) => note(line),
       });
       if (install.code !== 0) {
