@@ -62,6 +62,8 @@ export interface AppUpdateJob {
   fake: boolean;
   lines: AppUpdateJobLine[];
   error?: string;
+  /** The update needs agens closed and `agens app-update` run from a terminal. */
+  manual?: boolean;
 }
 
 export interface AppUpdateStatus {

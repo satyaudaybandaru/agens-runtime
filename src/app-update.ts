@@ -71,6 +71,8 @@ export interface AppUpdateJob {
   fake: boolean;
   lines: AppUpdateJobLine[];
   error?: string;
+  /** The update needs agens closed and `agens app-update` run from a terminal. */
+  manual?: boolean;
 }
 
 export interface AppUpdateStatus {
@@ -525,6 +527,10 @@ export async function runAppUpdate(paths: AgensPaths, options: AppUpdateRunOptio
 
     if (options.noInstall) {
       publish({ phase: "done", message: "Checkout updated (installer skipped).", requiresRestart: true }, "Installer skipped with --no-install.");
+    } else if (!canSkipDeps) {
+      const message = "This update changes dependencies. Close agens completely, then run `agens app-update` in a terminal to finish it.";
+      publish({ phase: "error", message: "Dependency update requires a restart.", error: message, manual: true }, message);
+      return job;
     } else {
       const installer = join(directory, "scripts", "install", "install.mjs");
       if (!existsSync(installer)) {

@@ -22,7 +22,11 @@ function phaseLabel(controller: AppUpdateController): { tone: "busy" | "done" | 
     return { tone: "busy", title: job.message, detail: job.lines.at(-1)?.message ?? `Updating from ${commitLabel(job.fromCommit)}…` };
   }
   if (job?.phase === "error") {
-    return { tone: "error", title: "The agens update failed", detail: job.error ?? job.message };
+    return {
+      tone: "error",
+      title: job.manual ? "Close agens to finish the update" : "The agens update failed",
+      detail: job.error ?? job.message,
+    };
   }
   if (job?.phase === "done") {
     return {
@@ -52,6 +56,7 @@ export function AppUpdateBanner({ controller }: { controller: AppUpdateControlle
   const { status, job, busy, checking, bannerOpen } = controller;
   const dismissed = Boolean(status?.dismissed);
   if (state.tone === "available" && dismissed && !bannerOpen) return null;
+  if (state.tone === "error" && job?.manual && !bannerOpen) return null;
 
   const lines = job?.lines.slice(-4) ?? [];
   const showLines = state.tone === "busy" || state.tone === "error";
@@ -90,9 +95,14 @@ export function AppUpdateBanner({ controller }: { controller: AppUpdateControlle
             </button>
           )
         ) : null}
-        {state.tone === "error" ? (
+        {state.tone === "error" && !job?.manual ? (
           <button className="btn btn-secondary btn-small" onClick={() => void controller.apply()}>
             Retry
+          </button>
+        ) : null}
+        {state.tone === "error" && job?.manual ? (
+          <button className="btn btn-secondary btn-small" onClick={() => void controller.dismiss()}>
+            Got it
           </button>
         ) : null}
         {state.tone === "done" && !job?.requiresRestart ? (
@@ -127,7 +137,7 @@ export function AppUpdateCard({ controller }: { controller: AppUpdateController 
         ? "available"
         : "current";
   const label = tone === "error"
-    ? "Could not check"
+    ? job?.manual ? "Restart required" : "Could not check"
     : busy
       ? "Updating…"
       : available
