@@ -500,8 +500,19 @@ export async function runAppUpdate(paths: AgensPaths, options: AppUpdateRunOptio
     };
     saveState(paths, nextState);
 
+    const lockFile = join(directory, "package-lock.json");
+    const lockBefore = existsSync(lockFile) ? readFileSync(lockFile) : null;
+
     publish({ phase: "pulling", message: `Updating ${directory}…` }, `Repository: ${repoUrl}${ref ? ` (${ref})` : ""}`);
     await pullOrClone(directory, repoUrl, ref, note);
+
+    const lockAfter = existsSync(lockFile) ? readFileSync(lockFile) : null;
+    const canSkipDeps = Boolean(
+      lockBefore
+      && lockAfter
+      && lockBefore.equals(lockAfter)
+      && existsSync(join(directory, "node_modules")),
+    );
 
     const newCommit = gitHead(directory);
     const newVersion = readJsonFile<{ version?: string }>(join(directory, "package.json"), {}).version || job.fromVersion;
@@ -526,7 +537,11 @@ export async function runAppUpdate(paths: AgensPaths, options: AppUpdateRunOptio
         "--home", paths.home,
         "--port", String(options.port ?? (Number(process.env.AGENS_PORT) || 7788)),
         "--no-launch",
+        ...(canSkipDeps ? ["--skip-deps"] : []),
       ];
+      if (canSkipDeps) {
+        note("Dependencies are unchanged; skipping npm install so the running app is not modified.");
+      }
       note(`Installing: node ${args.map((arg) => (arg.includes(" ") ? `"${arg}"` : arg)).join(" ")}`);
       // A GUI-launched updater inherits a desktop PATH that may not include the
       // Node version manager owning process.execPath. Pass its bin directory

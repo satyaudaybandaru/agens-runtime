@@ -439,9 +439,9 @@ export default function App() {
             ? `Update agens to ${appUpdate.status.check.remoteCommit.slice(0, 10)}`
             : "An agens update is available"
         }
+        notifications={<NotificationCenter sessions={sessions} inline />}
       />
       <AppUpdateBanner controller={appUpdate} />
-      <NotificationCenter sessions={sessions} />
       <div className="app-body">
         {sidebar}
         <main className="main-area">{content}</main>

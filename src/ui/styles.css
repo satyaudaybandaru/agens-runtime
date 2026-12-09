@@ -3207,6 +3207,7 @@ button:disabled {
   top: auto;
   right: auto;
   z-index: 90;
+  margin-right: 8px;
 }
 
 .notification-bell {

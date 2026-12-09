@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ArrowUpCircle, Minus, Square, X } from "lucide-react";
 
 import toolkitMark from "../assets/toolkit-mark.webp";
@@ -7,10 +8,12 @@ export function TitleBar({
   updateAvailable = false,
   onOpenUpdate,
   updateHint,
+  notifications,
 }: {
   updateAvailable?: boolean;
   onOpenUpdate?: () => void;
   updateHint?: string;
+  notifications?: ReactNode;
 }) {
   const bridge = window.agens;
   return (
@@ -23,6 +26,7 @@ export function TitleBar({
         <span className="titlebar-version">v{productVersion}</span>
       </div>
       <div className="titlebar-right">
+        {notifications}
         {updateAvailable ? (
           <button
             type="button"
